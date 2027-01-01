@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Linux/Windows Python 3.10–3.13 CI with lint, typing, tests, and package checks.
 
 ### Fixed
+- The default 30-day window for `list` starts at `--from` when supplied.
 - Invalid CLI dates (including impossible calendar dates), windows, and regexes now produce usage errors with exit code 2 instead of tracebacks.
 - Explicit unresolved `--tz` values now fail with exit code 2 in `list` and `to-csv`; calendar TZID and library UTC fallbacks remain supported.
 - Window arithmetic overflow and file output errors are reported without tracebacks.
