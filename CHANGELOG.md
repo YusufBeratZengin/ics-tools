@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Demo SVG preserves terminal spacing and fits the actual captured output.
 - Recurrence bounds now apply alongside COUNT and stop even when periods have no matching candidates.
 - DAILY filters, YEARLY expansion across months, annual ordinals, and BYSETPOS ordering and deduplication.
+- Moved and cancelled instances match recurrence IDs expressed with an equivalent UTC offset.
 - Overrides moved into the window from a later instance are included.
 - CSV and list windows preserve sub-day precision; fixed UTC offsets survive serialization.
 - Duplicate/nested calendar roots and invalid recurrence ranges are reported.
