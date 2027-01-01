@@ -34,6 +34,24 @@ class TestRRule(unittest.TestCase):
         self.assertEqual(rule.bysetpos, [1])
         self.assertEqual(rule.wkst, "SU")
 
+    def test_override_with_equivalent_utc_offset(self):
+        from ics_tools.models import Event
+
+        start = datetime(2026, 1, 10, 9, tzinfo=timezone.utc)
+        master = Event(uid="series", dtstart=start, rrule="FREQ=DAILY;COUNT=2")
+        rec_id = datetime.fromisoformat("2026-01-11T11:00:00+02:00")
+        moved = datetime(2026, 1, 11, 13, tzinfo=timezone.utc)
+        override = Event(uid=master.uid, dtstart=moved, recurrence_id=rec_id)
+        overrides = {(master.uid, rec_id.isoformat()): override}
+
+        result = expand_event(master, start, date(2026, 1, 12), overrides=overrides)
+        self.assertEqual([occ.start for occ in result], [start, moved])
+        self.assertTrue(result[1].is_overridden)
+
+        override.status = "CANCELLED"
+        result = expand_event(master, start, date(2026, 1, 12), overrides=overrides)
+        self.assertEqual([occ.start for occ in result], [start])
+
     def test_daily_recurrence_with_count(self):
         start = datetime(2026, 11, 1, 9, 0, tzinfo=timezone.utc)
         rule = parse_rrule("FREQ=DAILY;INTERVAL=2;COUNT=4")

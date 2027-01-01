@@ -443,6 +443,14 @@ def expand_event(
     # Sort all instance dates
     generated_dates.sort(key=lambda x: _to_comparable_datetime(x))
 
+    # Equal aware datetimes can have different ISO strings. Use datetime
+    # equality for the same series, as in the moved-instance check below.
+    by_rec_id = {
+        item.recurrence_id: item
+        for (uid, _), item in (overrides or {}).items()
+        if uid == event.uid and item.recurrence_id is not None
+    }
+
     for inst_start in generated_dates:
         inst_cmp = _to_comparable_datetime(inst_start)
 
@@ -453,6 +461,8 @@ def expand_event(
         # Check for RECURRENCE-ID override
         override_key = (event.uid, inst_start.isoformat())
         overridden_event = overrides.get(override_key) if overrides else None
+        if overridden_event is None:
+            overridden_event = by_rec_id.get(inst_start)
 
         if overridden_event is not None:
             # If status is CANCELLED, drop occurrence
