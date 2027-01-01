@@ -172,6 +172,19 @@ class TestCLI(unittest.TestCase):
             code = main(["list", "non_existent_file_123.ics"])
         self.assertEqual(code, 1)
 
+    def test_list_default_window_starts_at_from(self):
+        sample = (
+            "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Example//EN\r\n"
+            "BEGIN:VEVENT\r\nUID:future\r\nDTSTAMP:20260101T000000Z\r\n"
+            "DTSTART:20990610T120000Z\r\nSUMMARY:Future visit\r\n"
+            "END:VEVENT\r\nEND:VCALENDAR\r\n"
+        )
+        output = io.StringIO()
+        with patch("sys.stdin", io.StringIO(sample)), redirect_stdout(output):
+            code = main(["list", "-", "--from", "2099-06-01"])
+        self.assertEqual(code, 0)
+        self.assertIn("Future visit", output.getvalue())
+
     def test_cli_list_no_events(self):
         google_ics = str(FIXTURES_DIR / "google_calendar.ics")
         buf_out = io.StringIO()

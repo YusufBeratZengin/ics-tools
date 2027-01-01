@@ -169,7 +169,7 @@ def cmd_list(args: argparse.Namespace) -> int:
     elif args.window is not None:
         window_end = _window_end(window_start, args.window)
     else:
-        window_end = (now + timedelta(days=30)).date()
+        window_end = _window_end(window_start, timedelta(days=30))
 
     target_tz = None
     if args.tz:
